@@ -42,13 +42,5 @@ void t_colliding_projectile_system::update(const t_update_delta_time_value  sdel
         enemy_health_points -= projectile._heat_damage;
 
         projectile._is_alive = false;
-
-        // std::cout << "projectile { identifier } hits enemy { identifier }, distance is " << distance << ", radius is " << radius << std::endl;
-
-        t_entry_holder<t_remove_projectile_event>& remove_projectile_event_holder = _game_scene.get_mutable_entry_holder<t_remove_projectile_event>();
-
-        remove_projectile_event_holder.create_component(projectile._identifier);
-
-        std::cerr << "remove_projectile_event_holder amount is " << remove_projectile_event_holder.amount() << std::endl;
     }
 }

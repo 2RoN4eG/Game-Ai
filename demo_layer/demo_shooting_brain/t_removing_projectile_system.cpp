@@ -1,17 +1,8 @@
 #include "t_removing_projectile_system.hpp"
 
 #include "t_shooting_game_scene.hpp"
-#include "t_remove_projectile_event.hpp"
 
 #include <iterator>
-
-
-namespace
-{
-    class t_remove_projectile_subsystem
-    {
-    };
-}
 
 
 t_removing_projectile_system::t_removing_projectile_system(t_shooting_game_scene& game_scene)
