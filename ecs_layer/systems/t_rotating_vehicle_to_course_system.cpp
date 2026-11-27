@@ -41,7 +41,7 @@ void update_rotating_to_course(t_heading_radians_value& heading,
 
     const t_angle_radians_value difference { course - heading };
 
-    std::cout << "difference between course and heading, radians " << difference << std::endl;
+    // std::cout << "difference between course and heading, radians " << difference << std::endl;
 
     const t_angle_radians_value heading_step_radians { heading_speed * delta_time };
 

@@ -10,10 +10,10 @@ t_ramping_vehicle_speed_system::t_ramping_vehicle_speed_system(const t_moving_fo
     , _ramping_up_speed { _vehicle, _speed_scale_range }
     , _ramping_down_speed { _vehicle, _speed_scale_range }
 {
-    std::cout << "speed scale: "
-              << "minimum is " << _speed_scale_range.get_minimum()
-              << ", maximum is " << _speed_scale_range.get_maximum()
-              << std::endl;
+    // std::cout << "speed scale: "
+    //           << "minimum is " << _speed_scale_range.get_minimum()
+    //           << ", maximum is " << _speed_scale_range.get_maximum()
+    //           << std::endl;
 }
 
 void t_ramping_vehicle_speed_system::update(const t_frame_delta_time_value delta_time)

@@ -5,12 +5,11 @@
 #include <stdexcept>
 #include <vector>
 #include <iostream>
-#include <iomanip>
 #include <functional>
 #include <utility>
 
 
-#define CLASS_NAME(T) typeid(T).name()
+#define CLASS_NAME(TYPE) typeid(TYPE).name()
 
 
 using t_holder_information_printers = std::vector<std::function<void ()>>;
@@ -44,6 +43,7 @@ public:
         return _container.emplace_back(identifier, std::forward<t_arguments>(arguments)...);
     }
 
+
     t_entry& get_mutable_component(const t_go_identifier_value identifier)
     {
         if (t_entry_holder_container_iterator iterator = std::find_if(_container.begin(), _container.end(), t_component_finder { identifier }); iterator != _container.end())
@@ -56,13 +56,19 @@ public:
 
     t_entry& get_mutable_component()
     {
-        if (_container.size() != 1)
+        if (_container.size() == 1)
         {
             return _container.front();
         }
 
         throw std::runtime_error { "component_holder contains " + std::to_string(_container.size()) + " components, use t_entry& get_mutable_component(const t_go_identifier_value) instead, " + CLASS_NAME(t_entry) };
     }
+
+    t_entry_holder_container& get_mutable_container()
+    {
+        return _container;
+    }
+
 
     const t_entry& get_component(const t_go_identifier_value identifier) const
     {
@@ -84,9 +90,20 @@ public:
         return _container.front();
     }
 
+    const t_entry_holder_container& get_container() const
+    {
+        return _container;
+    }
+
+
     void set_component(const t_entry& entry)
     {
         _container.emplace_back(entry);
+    }
+
+    void set_component(t_entry&& entry)
+    {
+        _container.emplace_back(std::move(entry));
     }
 
     void set_components(const t_entry_holder_container& container)

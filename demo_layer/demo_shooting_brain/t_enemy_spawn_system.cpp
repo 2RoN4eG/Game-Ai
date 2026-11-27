@@ -9,22 +9,22 @@ namespace
 {
     const t_axis_value restrict_random_value(const t_random_area_size_value maximum)
     {
-        if (maximum == 0)
+        if (maximum <= 0)
         {
-            throw std::runtime_error { "maximum value can not be zero" };
+            throw std::runtime_error { "maximum value can not be zero or less than zero" };
         }
 
         const t_random_area_size_value minimum {};
 
         const t_random_area_size_value range { maximum - minimum };
 
-        long random_value = random();
+        const long random_value = random();
 
-        std::cout << "random_value is " << random_value << " [ " << minimum << ", " << maximum << " ]" << std::endl;
+        // std::cout << "random_value is " << random_value << " [ " << minimum << ", " << maximum << " ]" << std::endl;
 
-        t_axis_value restricted_value = random_value % range + minimum;
+        const t_axis_value restricted_value = random_value % range + minimum;
 
-        std::cout << "restricted value is " << restricted_value << " [ " << minimum << ", " << maximum << " ]" << std::endl;
+        // std::cout << "restricted value is " << restricted_value << ", range is [ " << minimum << ", " << maximum << " ]" << std::endl;
 
         return restricted_value;
     }
@@ -100,6 +100,8 @@ void t_enemy_spawn_system::update(const t_update_delta_time_value delta_time)
 
     if (enemy_holder.amount() > 1)
     {
+        std::cerr << "enemies count is " << enemy_holder.amount() << std::endl;
+
         return;
     }
 
@@ -109,6 +111,8 @@ void t_enemy_spawn_system::update(const t_update_delta_time_value delta_time)
 
         if (t_is_alive(enemy))
         {
+            // enemy is alive, skip next processing
+
             return;
         }
 

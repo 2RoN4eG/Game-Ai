@@ -6,22 +6,18 @@
 t_colliding_projectile_system::t_colliding_projectile_system(t_shooting_game_scene& game_scene)
     : _game_scene { game_scene }
 {
+    // std::cout << "t_colliding_projectile_system::t_colliding_projectile_system(...)" << std::endl;
 }
 
 void t_colliding_projectile_system::update(const t_update_delta_time_value  sdelta_time)
 {
-    const t_entry_holder<t_projectile_context>& projectile_holder = _game_scene.get_entry_holder<t_projectile_context>();
-
-    // if (projectile_holder.amount())
-    // {
-    //     std::cout << "holder contains " << projectile_holder.amount() << " projectiles" << std::endl;
-    // }
+    t_entry_holder<t_projectile_context>& projectile_holder = _game_scene.get_mutable_entry_holder<t_projectile_context>();
 
     t_enemy_context& enemy = get_shooting_brain_game_scene_mutable_context<t_enemy_context>(_game_scene);
 
     const t_position_context& enemy_position = enemy.position;
 
-    for (const t_projectile_context& projectile : projectile_holder)
+    for (t_projectile_context& projectile : projectile_holder)
     {
         // TODO: Подумать не стоит ли оперировать сразу итераторами внутри данного цикла?
 
@@ -44,6 +40,8 @@ void t_colliding_projectile_system::update(const t_update_delta_time_value  sdel
         // TODO: alias projectile._heat_damage
 
         enemy_health_points -= projectile._heat_damage;
+
+        projectile._is_alive = false;
 
         // std::cout << "projectile { identifier } hits enemy { identifier }, distance is " << distance << ", radius is " << radius << std::endl;
 

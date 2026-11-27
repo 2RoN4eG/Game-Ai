@@ -25,8 +25,6 @@ set(PROJECT_SOURCES
         t_shooting_game_scene.hpp               t_shooting_game_scene.cpp
         t_shooting_game_scene_creator.hpp       t_shooting_game_scene_creator.cpp
 
-        t_remove_projectile_event.hpp           t_remove_projectile_event.cpp
-
         t_shooting_ai_brain_system.hpp          t_shooting_ai_brain_system.cpp
 
         t_enemy_spawn_system.hpp                t_enemy_spawn_system.cpp

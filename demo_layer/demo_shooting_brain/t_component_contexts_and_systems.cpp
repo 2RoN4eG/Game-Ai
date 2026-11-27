@@ -20,19 +20,19 @@ t_moving_context_holder              g_moving_context_holder {};
 t_projectile_context_holder          g_projectile_context_holder {};
 
 
-bool t_is_alive(const t_enemy_context& context)
+bool t_is_alive(const t_enemy_context& enemy)
 {
-    return context.health_points > 0;
+    return enemy.health_points > 0;
 }
 
-bool t_is_dead(const t_enemy_context& context)
+bool t_is_dead(const t_enemy_context& enemy)
 {
-    return context.health_points == 0;
+    return enemy.health_points <= 0;
 }
 
-bool t_is_weapon_reloading(const t_weapon_context& context)
+bool t_is_weapon_reloading(const t_weapon_context& weapon)
 {
-    return context.cooldown_time > 0.;
+    return weapon.cooldown_time > 0.;
 }
 
 inline t_position_context get_rotated_gun_position(const t_drawable_weapon_context& gun, const t_rotation_context& rotation)

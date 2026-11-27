@@ -26,7 +26,7 @@ TEST_CASE( "range [-180, +180]", "[angle is -15]" )
 
     const t_angle_degrees angle   { - 15. };
 
-    std::cout << "[] " << radial_distance(angle, minimum) << " <> " << radial_distance(maximum, angle) << std::endl;
+    // std::cout << "[] " << radial_distance(angle, minimum) << " <> " << radial_distance(maximum, angle) << std::endl;
 
     const t_angle_degrees rotate_to = std::min(angle - minimum, maximum - angle);
 }

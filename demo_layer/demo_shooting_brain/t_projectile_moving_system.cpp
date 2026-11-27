@@ -14,17 +14,17 @@ void t_projectile_moving_system::update(const t_update_delta_time_value delta_ti
 
     for (t_projectile_context& projectile : projectile_holder)
     {
+        if (projectile._is_alive == false)
+        {
+            continue;
+        }
+
         t_position_context& projectile_position = projectile._position;
 
         const t_velocity_context& projectile_velocity = projectile._velocity;
 
-        const t_position_context& step = projectile_velocity * delta_time;
+        const t_position_context& projectile_step = projectile_velocity * delta_time;
 
-        // std::cout << "projectile position " << projectile_position.x() << ", " << projectile_position.y()
-        //           << ", velocity " << projectile_velocity.x() << ", " << projectile_velocity.y()
-        //           << ", step " << step.x() << ", " << step.y()
-        //           << std::endl;
-
-        projectile_position = projectile_position + step;
+        projectile_position = projectile_position + projectile_step;
     }
 }

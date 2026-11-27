@@ -240,6 +240,9 @@ struct t_projectile_context
     //
     t_heat_damage_value             _heat_damage {};
 
+    //
+    bool                            _is_alive {};
+
 
     t_projectile_context(const t_projectile_identifier_value identifier,
                          const t_position_context position,
@@ -251,6 +254,7 @@ struct t_projectile_context
         , _velocity { velocity }
         , _collision_radius { collision_radius }
         , _heat_damage { heat_damage }
+        , _is_alive { true }
     {
         std::cout << "construct progectile with heat damage " << heat_damage << std::endl;
     }
@@ -272,15 +276,15 @@ struct t_projectile_context
 
 struct t_weapon_context
 {
-    const t_weapon_identifier_value identifier {};
+    const t_weapon_identifier_value     identifier {};
 
-    const t_heat_damage_value       heat_damage { 60 };         // _per_shot
+    const t_heat_damage_value           heat_damage { 60 };         // _per_shot
 
-    const t_speed_value             projectile_speed { 50 };    //
+    const t_speed_value                 projectile_speed { 50 };    //
 
-    const t_floating_point_value          reloading_time { 10. };     // Время перезарядки оружия (миллисекунды (ms))
+    const t_floating_point_value        reloading_time { 10. };     // Время перезарядки оружия (миллисекунды (ms))
 
-    t_floating_point_value                cooldown_time {};           // Остаток времени до готовности
+    t_floating_point_value              cooldown_time {};           // Остаток времени до готовности
 
 
     t_weapon_context()
@@ -310,9 +314,9 @@ extern t_projectile_context_holder  g_projectile_context_holder;
 
 t_position_context get_gun_context(t_drawable_weapon_context& gun);
 
-bool t_is_alive(const t_enemy_context& context);
+bool t_is_alive(const t_enemy_context& enemy);
 
-bool t_is_dead(const t_enemy_context& context);
+bool t_is_dead(const t_enemy_context& enemy);
 
 t_enemy_context t_get_random_enemy(int x_range_minimum, int x_ramge_maximum, int y_range_minimum, int y_ramge_maximum);
 

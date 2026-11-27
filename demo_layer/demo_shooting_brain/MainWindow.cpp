@@ -63,7 +63,7 @@ void MainWindow::paintEvent(QPaintEvent*)
 
     painter.setPen(QPen(Qt::black, 7));
     painter.drawPoint(_enemy.position.x(), _enemy.position.y());
-    
+
     // Вычисление конечной точки на основе heading
 
     const t_position_context& since = _drawable_weapon.position;
@@ -82,12 +82,17 @@ void MainWindow::paintEvent(QPaintEvent*)
 
         for (const t_projectile_context& projectile : projectile_holder)
         {
+            if (projectile._is_alive == false)
+            {
+                continue;
+            }
+
             painter.drawPoint(projectile._position.x(), projectile._position.y());
         }
     }
     catch (...)
     {
-
+        std::cerr << "unknown exception ..." << std::endl;
     }
 }
 
@@ -116,8 +121,6 @@ void MainWindow::update_systems()
 
     _projectile_collision_system.update(_delta_time);
 
-    _removing_projectile_system.update(_delta_time);
-
     _enemy_spawn_system.update(_delta_time);
 
     // t_game_scene_deleting_system system {};
@@ -130,5 +133,9 @@ void MainWindow::update_systems()
 
     _weapon_cooldown_system.update(_delta_time);
 
+
     update();
+
+
+    _removing_projectile_system.update(_delta_time);
 }
